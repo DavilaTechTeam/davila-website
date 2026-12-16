@@ -355,8 +355,43 @@
 </div>
 </div>
 <div class="hubspot-intake-card">
-<script src="https://js-na2.hsforms.net/forms/embed/245581111.js" defer></script>
-<div class="hs-form-frame" data-region="na2" data-form-id="96d910c8-9983-4468-bd7b-eecdc3d6e2f7" data-portal-id="245581111"></div>
+<div class="hs-form-frame" data-region="na2" data-form-id="96d910c8-9983-4468-bd7b-eecdc3d6e2f7" data-portal-id="245581111" style="min-height:540px"></div>
+<script>
+(function(){
+  const section = document.getElementById('request');
+  const status = document.createElement('p');
+  status.setAttribute('role','status');
+  let started = false, observer;
+  function loadQuoteForm(){
+    if (started) return;
+    started = true;
+    if (observer) observer.disconnect();
+    const frame = section.querySelector('.hs-form-frame');
+    status.textContent = 'Loading quote form…';
+    frame.before(status);
+    const fail = () => {status.textContent = 'If the form is unavailable, call 956-630-1995 for a quote.';};
+    const timer = setTimeout(fail, 12000);
+    window.addEventListener('hs-form-event:on-ready', () => {
+      clearTimeout(timer);
+      status.remove();
+    }, {once:true});
+    const script = document.createElement('script');
+    script.src = 'https://js-na2.hsforms.net/forms/embed/245581111.js';
+    script.onerror = fail;
+    document.head.appendChild(script);
+  }
+  if (location.hash === '#request' || !('IntersectionObserver' in window)) loadQuoteForm();
+  else {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) loadQuoteForm();
+    }, {rootMargin:'900px 0px'});
+    observer.observe(section);
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#request') loadQuoteForm();
+    });
+  }
+})();
+</script>
 </div>
 </div>
 </section>

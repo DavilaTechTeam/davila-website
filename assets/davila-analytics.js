@@ -11,12 +11,12 @@
   try{
    var key='davila_quote_source';
    if(n==='quote_request_click'){
-    var source=({'/legal-document-translation-services.html':'legal_translation','/legal-interpreting-services.html':'legal_interpreting','/spanish-deposition-interpreters-mcallen-edinburg.html':'depositions','/traduccion-certificada-espanol-ingles.html':'certified_es','/harlingen-translation-interpreting-services.html':'harlingen','/':'home'})[location.pathname]||'other';
+    var source=({'/legal-document-translation-services.html':'legal_translation','/legal-interpreting-services.html':'legal_interpreting','/spanish-deposition-interpreters-mcallen-edinburg.html':'depositions','/traduccion-certificada-espanol-ingles.html':'certified_es','/harlingen-translation-interpreting-services.html':'harlingen','/weslaco-translation-interpreting-services.html':'weslaco','/san-juan-translation-interpreting-services.html':'san_juan','/alamo-translation-interpreting-services.html':'alamo','/rio-grande-city-translation-interpreting-services.html':'rio_grande_city','/south-padre-island-translation-interpreting-services.html':'south_padre_island','/cameron-county-translation-interpreting-services.html':'cameron_county','/hidalgo-county-translation-interpreting-services.html':'hidalgo_county','/immigration-language-services.html':'immigration','/personal-injury-language-services.html':'personal_injury','/criminal-defense-language-services.html':'criminal_defense','/insurance-language-services.html':'insurance','/':'home'})[location.pathname]||'other';
     sessionStorage.setItem(key,source);
    }
    if(n==='generate_lead'||n==='quote_request_click'){
     var value=sessionStorage.getItem(key);
-    if(/^(legal_translation|legal_interpreting|depositions|certified_es|harlingen|home|other)$/.test(value))data.quote_source=value;
+    if(/^(legal_translation|legal_interpreting|depositions|certified_es|harlingen|weslaco|san_juan|alamo|rio_grande_city|south_padre_island|cameron_county|hidalgo_county|immigration|personal_injury|criminal_defense|insurance|home|other)$/.test(value))data.quote_source=value;
     if(n==='generate_lead')sessionStorage.removeItem(key);
    }
   }catch(e){}
